@@ -1,22 +1,111 @@
+#+TITLE: Design
+
 * Motivation
 
-The domain of quantum chemistry needs a library in which the main kernels of Quantum Monte Carlo methods are implemented.
-In the library proposed in this project, we expose the main algorithms in a simple language and provide a standard API to enable the development of high-performance QMCkl implementations taking advantage of modern hardware. 
+  The domain of quantum chemistry needs a library in which the main
+  kernels of Quantum Monte Carlo methods are implemented.  In the
+  library proposed in this project, we expose the main algorithms in a
+  simple language and provide a standard API to enable the development
+  of high-performance QMCkl implementations taking advantage of modern
+  hardware.
 
 * Contributing
 
-The TREX team welcomes new contributions to enhance the functionality of the library. Much emphasis is placed on ensuring the stability of the existing functions, library consistency, and fixing any reported bugs. Potential contributors are encouraged to gain familiarity with the library by investigating and fixing known problems listed in the [[https://github.com/TREX-CoE/qmckl/issues][issue tracker]].
+  The TREX team welcomes new contributions to enhance the functionality
+  of the library. Much emphasis is placed on ensuring the stability of
+  the existing functions, library consistency, and fixing any reported
+  bugs. Potential contributors are encouraged to gain familiarity with
+  the library by investigating and fixing known problems listed in the
+  [[https://github.com/TREX-CoE/qmckl/issues][issue tracker]].
 
-Adding large amounts of new code is difficult because it leads to differences in the maturity of different parts of the library. To maintain stability, any new functionality is encouraged as packages, built on top of GSL and maintained independently by the author, as in other free software projects (such as the Perl CPAN archive and TeX CTAN archive, etc).
+  Adding large amounts of new code is difficult because it leads to
+  differences in the maturity of different parts of the library. To
+  maintain stability, any new functionality is encouraged as packages,
+  built on top of GSL and maintained independently by the author, as in
+  other free software projects (such as the Perl CPAN archive and TeX
+  CTAN archive, etc).
 
 * Design
 
-The API should be compatible with the C programming language (not C++), to ensure that the library will be easily usable in any language. This implies that only the following types are allowed in the API:
-- 32-bit floats integers 
+** Application programming interface
 
+   The application programming interface (API) should be compatible with
+   the C programming language (not C++), to ensure that the library will
+   be easily usable in any language. 
+   This implies that only the following data types are allowed in the API:
 
-Fortran is one of the most common languages used by the community, and is simple enough to make the algorithms readable.
+   - 32-bit and 64-bit floats and arrays
+   - 32-bit and 64-bit integers and arrays
+   - Pointers should be represented as 64-bit integers
+   - ASCII Strings represented as a pointer to a character array
+     
+   To facilitate the use in other languages than C, we can provide
+   some bindings in other languages.
 
+** Language used
+
+   Fortran is one of the most common languages used by the community,
+   and is simple enough to make the algorithms readable. Hence we
+   propose to use Fortran in this particular implementation of QMCkl
+   to express the algorithms. For specific internal functions where
+   the C language is more natural, C will be used.
+   
+   As Fortran modules generate compiler-dependent files, the use of
+   modules is restricted to the internal use of the library, otherwise
+   the compliance with C is violated.
+   
+   
+** External libraries
+
+   The external dependencies should be kept as small as possible.
+
+   
+** Algorithms
+
+   Reducing the scaling of an algorithm usually implies also reducing
+   its arithmetic complexity (number of flops per byte). Therefore,
+   for small sizes \(\mathcal{O}(N^3)\) and \(\mathcal{O}(N^2)\) algorithms
+   are better adapted than linear scaling algorithms. 
+   As QMCkl is a general purpose library, multiple algorithms should
+   be implemented adapted to different problem sizes.
+   
+** Numerical precision
+   
+   The number of bits of precision required for a function should be
+   given as an input of computational functions. This input will
+   be used to define the values of the different thresholds that might
+   be used to avoid computing unnecessary noise.
+
+** Memory allocation
+   
+   Computational functions should not allocate memory. Memory
+   allocation should be left to the user of the library, and pointers
+   to allocated space should be passed in arguments to the functions.
+
+   We provide some specific functions for allocating memory, and
+   functions computing the amount of required memory.
+   
+** Documentation
+
+   High quality documentation is absolutely mandatory. The priority
+   is to provide reference documentation for /each/ function.
+   The documentation should be written inside the source files to help
+   keeping the documentation consistent with the code.
+   
+   Org-mode markup syntax is recommended, as among other advantages it
+   natively supports LaTex for equations.
+
+   
+** Namespace
+
+   Use =qmckl_= as a prefix for all exported functions and variables.
+   All exported header files should have a filename with the prefix
+   =qmckl_=.
+
+* References
+
+  - [[https://doi.org/10.1002/(SICI)1097-024X(200002)30:2%3C107::AID-SPE289%3E3.0.CO;2-D][The discipline and method architecture for reusable libraries]]
+  - [[https://karl-voit.at/2017/09/23/orgmode-as-markup-only/][Org-Mode Is One of the Most Reasonable Markup Languages to Use for Text]]
 
 * Acknowledgments
 
