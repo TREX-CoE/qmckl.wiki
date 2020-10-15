@@ -148,7 +148,7 @@
    - For C source files, we will use __(decide on a coding style)__
    - For Fortran source files, we will use __(decide on a coding style)__
 
-   Coding style can be automatically checked with [clang-format](https://clang.llvm.org/docs/ClangFormat.html).
+   Coding style can be automatically checked with [[https://clang.llvm.org/docs/ClangFormat.html][clang-format]].
 
 * References
 
