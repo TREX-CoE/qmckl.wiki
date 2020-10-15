@@ -54,7 +54,7 @@
    - 32-bit and 64-bit integers and arrays
    - Pointers should be represented as 64-bit integers (even on
      32-bit architectures)
-   - ASCII strings are represented as a pointers to a character arrays
+   - ASCII strings are represented as a pointers to character arrays
      and terminated by a zero character (C convention).
      
    To facilitate the use in other languages than C, we provide some
@@ -140,6 +140,15 @@
    Use =qmckl_= as a prefix for all exported functions and variables.
    All exported header files should have a filename with the prefix
    =qmckl_=.
+
+** Coding style
+
+   To improve readability, we maintain a consistent coding style in the library.
+   
+   - For C source files, we will use __(decide on a coding style)__
+   - For Fortran source files, we will use __(decide on a coding style)__
+
+   Coding style can be automatically checked with [clang-format](https://clang.llvm.org/docs/ClangFormat.html).
 
 * References
 
