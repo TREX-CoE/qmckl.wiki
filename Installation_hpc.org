@@ -1,0 +1,85 @@
+#+TITLE: Installation of HPC variants
+
+* CPU versions
+
+  
+** GCC
+
+  #+begin_src bash
+./configure \
+    CC=gcc \
+    CFLAGS="-g -O2 -ffast-math  -march=native  -flto -fno-trapping-math -fno-math-errno -ftre
+    FC=gfortran \
+    FCFLAGS="-g -O2 -fstack-arrays -ffast-math -march=native  -flto -ftree-vectorize -fno-sta
+    --enable-hpc --with-openmp --enable-static
+
+  #+end_src
+
+** Intel compilers
+
+  #+begin_src bash                                                                           
+./configure --with-icc --with-ifort --enable-hpc --with-openmp --enable-static
+  #+end_src
+   
+  
+** CLang
+
+  #+begin_src bash
+./configure \
+    CC=clang \
+    CFLAGS="-Ofast -g -march=native" \
+    FC=flang  \
+    FCFLAGS="-Ofast -g -march=native" \
+    --enable-hpc --with-openmp --enable-static
+
+  #+end_src
+
+   
+** TODO NVidia compilers
+ 
+  #+begin_src bash
+./configure \
+    CC=nvc \
+    CFLAGS="-fast -g -tp=native" \
+    FC=nvfortran
+    FCFLAGS="-fast -g -tp=native" \
+    --enable-hpc --with-openmp --enable-hpc 
+
+  #+end_src
+
+  
+* GPU versions
+  
+** OpenMP
+
+  #+begin_src bash
+./configure \
+    CC=nvc \
+    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FC=nvfortran
+    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    --enable-hpc --with-openmp --enable-gpu=openmp
+  #+end_src
+
+   
+** OpenACC
+   
+  #+begin_src bash
+./configure \
+    CC=nvc \
+    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FC=nvfortran
+    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    --enable-hpc --enable-gpu=openacc
+  #+end_src
+
+** Cublas
+
+  #+begin_src bash
+./configure \
+    CC=nvc \
+    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FC=nvfortran
+    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    --enable-hpc --enable-gpu=openmp --with-cublas
+  #+end_src

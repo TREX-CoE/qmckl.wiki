@@ -1,3 +1,9 @@
+#+TITLE: QMCkl wiki
+
 Welcome to the qmckl wiki!
 
+* Introduction
 - [[Design]]
+
+* HPC variants of the library
+- [[Installation_hpc][Installation]]
