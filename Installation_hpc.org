@@ -43,7 +43,7 @@
     CFLAGS="-fast -g -tp=native" \
     FC=nvfortran
     FCFLAGS="-fast -g -tp=native" \
-    --enable-hpc --with-openmp --enable-hpc 
+    --enable-hpc --with-openmp 
 
   #+end_src
 
@@ -55,9 +55,9 @@
   #+begin_src bash
 ./configure \
     CC=nvc \
-    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    CFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     FC=nvfortran
-    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FCFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     --enable-hpc --with-openmp --enable-gpu=openmp
   #+end_src
 
@@ -67,9 +67,9 @@
   #+begin_src bash
 ./configure \
     CC=nvc \
-    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    CFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     FC=nvfortran
-    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FCFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     --enable-hpc --enable-gpu=openacc
   #+end_src
 
@@ -78,8 +78,8 @@
   #+begin_src bash
 ./configure \
     CC=nvc \
-    CFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    CFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     FC=nvfortran
-    FCFLAGS="-fast -g -tp=native -gpu=cuda11.5,cc70 -Minfo"
+    FCFLAGS="-fast -g -gpu=cuda11.5,cc70 -Minfo"
     --enable-hpc --enable-gpu=openmp --with-cublas
   #+end_src
